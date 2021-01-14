@@ -330,9 +330,9 @@ _**N.B.** This script is only intended to read the .ini files and strings that G
 
 *Returns:* Struct/array
 
-|Name       |Datatype|Purpose               |
-|-----------|--------|----------------------|
-|`filename` |string  |String to decode      |
-|`[tryReal]`|boolean |Whether to alphabetise|
+|Name       |Datatype|Purpose                 |
+|-----------|--------|------------------------|
+|`filename` |string  |Path to the file to load|
+|`[tryReal]`|boolean |Whether to alphabetise  |
 
 Convenience function that loads an .ini file from disk and passes it into `snap_from_ini_string()`.
