@@ -113,3 +113,36 @@ Turns a 2D array into a CSV string. The 2D array must not contain further nested
 Decodes a CSV string into a 2D array. All values unpacked from the CSV string will be stored as strings - unfortunately, issues with `try...catch` in GMS2.3.0 runtime 23.1.1.146 prevent automatic detection of numeric values. As above, the cell and string delimiters can be defined, though they are limited to the first 127 ASCII characters.
 
 **N.B.** The 2D array that this function creates is column-major i.e. `array[column][row]` / `array[y][x]`
+
+&nbsp;
+
+&nbsp;
+
+### `snap_to_yaml(struct/array, [alphabetizeStructs])`
+
+*Returns:* JSON string
+
+|Name                  |Datatype       |Purpose                  |
+|----------------------|---------------|-------------------------|
+|`struct/array`        |struct or array|Struct or array to encode|
+|`[alphabetizeStructs]`|boolean        |Whether to alphabetise   |
+
+Turns struct and array nested data into a YAML string. The root datatype can be either a struct or an array. Setting `[alphabetizeStructs]` to `true` will output the struct variables in ascending alphabetical order. Using alphabetized output does incur a performance penalty.
+
+&nbsp;
+
+&nbsp;
+
+### `snap_from_yaml(string, [replaceKeywords])`
+
+*Returns:* Struct/array
+
+|Name               |Datatype|Purpose                               |
+|-------------------|--------|--------------------------------------|
+|`string`           |string  |String to decode                      |
+|`[replaceKeywords]`|boolean |Whether to replace keywords, see below|
+
+Decodes a [YAML](https://en.wikipedia.org/wiki/YAML) string into nested struct/array data. If `[replaceKeywords]` is set to `true` (the default) then the following keywords will be turned into their associated numeric values: `true`, `false`, `undefined`. `snap_from_json()` is not a full implementation of the [YAML](https://en.wikipedia.org/wiki/YAML) spec and doesn't try to be. This parser doesn't support:
+1. Single quote `'` delimited strings (you must use double quotes `"`)
+2. Block scalars using `|` and `>` prefixes
+3. Anchors, documents, directives, nodes... all the weird extra stuff.
