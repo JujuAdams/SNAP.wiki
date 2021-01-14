@@ -1,0 +1,64 @@
+### `foreach(data, method, [dsType])`
+
+*Returns:* N/A (`undefined`)
+
+|Name      |Datatype                                                                                              |Purpose                                                      |
+|----------|------------------------------------------------------------------------------------------------------|-------------------------------------------------------------|
+|`data`    |struct, array, or ds index                                                                            |Data to iterate over                                         |
+|`method`  |method                                                                                                |Function/method to call for each element of the provided data|
+|`[dsType]`|[ds_type](https://docs.yoyogames.com/source/dadiospice/002_reference/data%20structures/ds_exists.html)|Data structure type, see below                               |
+
+Executes a function call for each element of the given struct/array. This iterator is shallow and will not also iterate over nested structs/arrays (though you can of course call `foreach()` inside the specified method). This function can also iterate over all members of a ds_map, ds_list, or ds_grid - you will need to specify a value for `[dsType]` to iterate over a data structure.
+
+`function` is passed the following parameters:
+```GML
+ arg0   -  Value found in the given struct/array
+ arg1   -  0-indexed index of the value e.g. =0 for the first element, =1 for the second element etc.
+ arg2   -  When iterating over structs, the name of the variable that contains the given value; otherwise <undefined>
+```
+
+The order that values are sent into `method` is guaranteed for arrays (starting at index 0 and ascending), but is not guaranteed for structs due to the behaviour of GameMaker's internal hashmap.
+
+&nbsp;
+
+&nbsp;
+
+### `string_from_file(filename)`
+
+*Returns:* String, the contents of the file
+
+|Name      |Datatype|Purpose                 |
+|----------|--------|------------------------|
+|`filename`|string  |Path to the file to load|
+
+Convenience function that returns a string that contains all the data in the given file.
+
+&nbsp;
+
+&nbsp;
+
+### `snap_deep_copy(struct/array)`
+
+*Returns:* Struct/array
+
+|Name          |Datatype       |Purpose                |
+|--------------|---------------|-----------------------|
+|`struct/array`|struct or array|Struct or array to copy|
+
+Returns a copy of the given `struct/array`, including a copy of any nested structs and arrays.
+
+&nbsp;
+
+&nbsp;
+
+### `snap_to_json(struct/array, [pretty], [alphabetizeStructs])`
+
+*Returns:* Struct/array
+
+|Name                  |Datatype       |Purpose                                        |
+|----------------------|---------------|-----------------------------------------------|
+|`struct/array`        |struct or array|Struct or array to encode                      |
+|`[pretty]`            |boolean        |Whether to make the JSON visually more readable|
+|`[alphabetizeStructs]`|boolean        |Whether to alphabetise                         |
+
+Turns struct and array nested data into a JSON string. The root datatype can be either a struct or an array. Setting `[pretty]` to `true` will format the JSON string in a more pleasing human-readable way, whereas setting `[alphabetizeStructs]` to `true` will output the struct variables in ascending alphabetical order. Using pretty and/or alphabetized output does incur a performance penalty.
