@@ -6,6 +6,8 @@
 
 -----
 
+[Miscellaneous](Miscellaneous)
+
 [JSON](JSON)
 
 [CSV](CSV)
@@ -21,5 +23,3 @@
 [Messagepack](Messagepack)
 
 [Binary](Binary)
-
-[Miscellaneous](Miscellaneous)
