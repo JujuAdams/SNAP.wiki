@@ -275,3 +275,64 @@ This is a bit wordy, so here's an example. The following XML and struct/array li
      }
  }
 ```
+
+&nbsp;
+
+&nbsp;
+
+### `snap_to_gml(struct/array, [alphabetizeStructs])`
+
+*Returns:* String
+
+|Name                  |Datatype       |Purpose                  |
+|----------------------|---------------|-------------------------|
+|`struct/array`        |struct or array|Struct or array to encode|
+|`[alphabetizeStructs]`|boolean        |Whether to alphabetise   |
+
+Turns a struct into a GML struct defintion, exported as a string. The root element must be a struct (not an array), but otherwise structs and arrays can be nested inside each other. Setting `[alphabetizeStructs]` to `true` will output variables in ascending alphabetical order, albeit at a performance penalty.
+
+&nbsp;
+
+&nbsp;
+
+### `snap_from_gml(string)`
+
+*Returns:* Struct/array
+
+|Name    |Datatype|Purpose         |
+|--------|--------|----------------|
+|`string`|string  |String to decode|
+
+Decodes a GML struct defintion (stored as a string) into nested struct/array data. This function will always return a struct as the root element. `snap_from_gml()` will happily ignore formatting whitespace and handles `\\`, `\"`, `\n`, `\r`, and `\t` escaped characters. Also supports `true`, `false`, and `undefined` values.
+
+&nbsp;
+
+&nbsp;
+
+### `snap_from_ini_string(string, [tryReal])`
+
+*Returns:* String
+
+|Name       |Datatype|Purpose               |
+|-----------|--------|----------------------|
+|`string`   |string  |String to decode      |
+|`[tryReal]`|boolean |Whether to alphabetise|
+
+Parses a string representation of an .ini file into nested structs: sections are stored as nested structs inside the root struct. Setting `[tryReal]` to `true` (the default value) will instruct the function to attempt to turn any values into real numbers if possible.
+
+_**N.B.** This script is only intended to read the .ini files and strings that GM generates using the native `ini_close()` function. This is not a full implementation of an .ini specification (not that an official one really exists)._
+
+&nbsp;
+
+&nbsp;
+
+### `snap_from_gml(string)`
+
+*Returns:* Struct/array
+
+|Name       |Datatype|Purpose               |
+|-----------|--------|----------------------|
+|`filename` |string  |String to decode      |
+|`[tryReal]`|boolean |Whether to alphabetise|
+
+Convenience function that loads an .ini file from disk and passes it into `snap_from_ini_string()`.
