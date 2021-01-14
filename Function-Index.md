@@ -326,7 +326,7 @@ _**N.B.** This script is only intended to read the .ini files and strings that G
 
 &nbsp;
 
-### `snap_from_gml(string)`
+### `snap_from_ini_file(filename, [tryReal])`
 
 *Returns:* Struct/array
 
