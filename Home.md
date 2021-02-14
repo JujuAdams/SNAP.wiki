@@ -1,6 +1,6 @@
 <h1 align="center">The SNAP Wiki</h1>
 
-<p align="center">v3.5.1</p>
+<p align="center">v3.5.2</p>
 
 &nbsp;
 
