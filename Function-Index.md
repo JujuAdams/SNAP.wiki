@@ -29,7 +29,7 @@
 
 ### XML
 
-- [`snap_to_xml(struct/array, [alphabetizeStructs])`](XML#snap_to_xmlstructarray-alphabetizestructs)
+- [`snap_to_xml(struct, [alphabetize])`](XML#snap_to_xmlstruct-alphabetize)
 - [`snap_from_xml(string)`](XML#snap_from_xmlstring)
 
 &nbsp;
