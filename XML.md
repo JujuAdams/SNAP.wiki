@@ -1,13 +1,13 @@
-### `snap_to_xml(struct/array, [alphabetizeStructs])`
+### `snap_to_xml(struct, [alphabetize])`
 
 *Returns:* String
 
-|Name                  |Datatype       |Purpose                  |
-|----------------------|---------------|-------------------------|
-|`struct/array`        |struct or array|Struct or array to encode|
-|`[alphabetizeStructs]`|boolean        |Whether to alphabetise   |
+|Name           |Datatype|Purpose                                                                                  |
+|---------------|--------|-----------------------------------------------------------------------------------------|
+|`struct`       |struct  |Struct to encode. This struct must be formatted in a specific way (see `snap_from_xml()`)|
+|`[alphabetize]`|boolean |Whether to alphabetise attributes. Defaults to `false`                                   |
 
-Turns struct and array nested data into a XML string. The data must be structured as above in GML example for `snap_from_xml()`. Setting `[alphabetizeStructs]` to `true` will output child element in ascending alphabetical order. Using an alphabetized output incurs a performance penalty.
+Turns struct data into an XML string. The data must be structured as below, see `snap_from_xml()`. Setting `[alphabetize]` to `true` will output attributes in ascending alphabetical order (by key). Using an alphabetized output incurs a performance penalty.
 
 &nbsp;
 
@@ -21,7 +21,7 @@ Turns struct and array nested data into a XML string. The data must be structure
 |--------|--------|----------------|
 |`string`|string  |String to decode|
 
-Decodes a XML string into nested struct/array data. Each XML element is  struct. Element attributes are stored inside a sub-struct called `_attr`. Child elements are stored using their name as the member variable name in the parent. If more than one element with the same name exists then they are put into an array. If an element's content is a string then it is stored under the member variable `_text`. If an element has neither attributes nor children nor content then it is stored as an empty struct. The XML prolog is stored in a struct in the root struct under the member variable `_prolog`.
+Decodes a XML string into nested struct/array data. Each XML element is a struct. Element attributes are stored inside a sub-struct called `.attributes`. Child elements are stored in an array under the `.children` member variable. If an element's content is a string then it is stored under the member variable `.text`. If an element has neither attributes nor children nor content then it is stored as an empty struct. The XML prolog is stored in a struct in the root struct under the member variable `.prolog`.
 
 This is a bit wordy, so here's an example. The following XML and struct/array literal are interchangable:
 
