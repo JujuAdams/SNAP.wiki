@@ -36,29 +36,34 @@ This is a bit wordy, so here's an example. The following XML and struct/array li
 
 ```GML
 {
-    root : {
-        _attr : {
-            halign : "left",
-            valign : "top",
+    type : "root",
+    attributes : {
+        halign : "left",
+        valign : "top"
+    },
+    children : [
+        {
+            text : "Hello World!",
+            type : "text"
         },
-        text : {
-            _text : "Hello World!"
-        },
-        button : [
-            {
-                _attr : {
-                    url   : "http://www.jujuadams.com/
-                },
-                _text : "Click me!"
-            },
-            {
-                _attr : {
-                    url   : "http://www.spiderlili.com/
-                },
-                text : "Or me!"
+        {
+            text : "Click me!",
+            type : "button",
+            attributes : {
+                url : "http://www.jujuadams.com/"
             }
-        ],
-        empty_tag : {}
-     }
- }
+        },
+        {
+            text : "Or me!",
+            type : "button",
+            attributes : {
+                url : "http://www.spiderlili.com/"
+            }
+        },
+        {
+            text : "",
+            type : "empty_tag"
+        }
+    ]
+}
 ```
