@@ -21,7 +21,7 @@ Turns struct data into an XML string. The data must be structured as below, see 
 |--------|--------|----------------|
 |`string`|string  |String to decode|
 
-Decodes a XML string into nested struct/array data. Each XML element is a struct. Element attributes are stored inside a sub-struct called `.attributes`. Child elements are stored in an array under the `.children` member variable. If an element's content is a string then it is stored under the member variable `.text`. If an element has neither attributes nor children nor content then it is stored as an empty struct. The XML prolog is stored in a struct in the root struct under the member variable `.prolog`.
+Decodes a XML string into nested struct/array data. Each XML element is a struct, the type of which is held in the `.type` member variable. Element attributes are stored inside a sub-struct called `.attributes`. Child elements are stored in an array under the `.children` member variable. If an element's content is a string then it is stored under the member variable `.text`. The XML prolog is stored in a struct in the root struct under the member variable `.prolog`.
 
 This is a bit wordy, so here's an example. The following XML and struct/array literal are interchangable:
 
