@@ -12,5 +12,3 @@
 |----------------------|----------------------|----------------------|
 |<p align="center">[About & Support](About-&-Support)</p>|<p align="center">[Features](Features)</p>|<p align="center">[Functions](Function-Index)</p>|
 |Who made SNAP and how to get help| Synopsis of SNAP's features | Every SNAP function |
-
-[func](Function-Index)
